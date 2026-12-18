@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Lolo ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:ital,wght@1,600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:#100a1a;color:#fff;
+ font-family:Cairo,sans-serif;overflow-x:hidden;
+}
+:root{
+ --pink:#ff8cbd;
+ --purple:#ad8aff;
+ --light:#f7d9f0;
+}
+#scene{
+ position:fixed;inset:0;width:100%;height:100%;
+ z-index:-2;pointer-events:none;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:
+ radial-gradient(ellipse at 50% 35%,#6d326044,transparent 55%),
+ linear-gradient(180deg,#100a1a99,#160d25dd);
+ pointer-events:none;
+}
+section{
+ min-height:100svh;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ padding:90px 22px;position:relative;
+}
+.eyebrow{
+ letter-spacing:4px;font-size:10px;color:#e4a6d0;
+ text-transform:uppercase;
+}
+h1{
+ font-size:clamp(42px,10vw,92px);
+ line-height:1.35;
+ background:linear-gradient(120deg,#fff,#ff9ecb,#b99bff);
+ -webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 20px #ff80c544);
+}
+h2{font-size:clamp(27px,6vw,43px);color:#ffc0df;margin-bottom:20px}
+p{line-height:2.2;color:#e8d6e9}
+.hero{perspective:1000px}
+.hero-inner{
+ transform-style:preserve-3d;
+ animation:float 5s ease-in-out infinite;
+}
+@keyframes float{
+ 50%{transform:translateY(-15px) rotateY(5deg)}
+}
+.main-heart{
+ font-size:100px;display:inline-block;
+ filter:drop-shadow(0 0 30px #ff65b6);
+ animation:heartbeat 1.6s infinite;
+}
+@keyframes heartbeat{
+ 50%{transform:scale(1.17)}
+}
+.sub{margin:18px 0 30px;font-size:16px}
+.btn{
+ border:1px solid #ffb0d477;
+ background:linear-gradient(135deg,#ef77b4,#9775df);
+ color:white;padding:14px 27px;border-radius:40px;
+ font:600 15px Cairo;cursor:pointer;
+ box-shadow:0 8px 30px #d85a9d44;
+ transition:.35s;
+}
+.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 12px 40px #d85a9d77}
+.glass{
+ width:min(560px,100%);
+ padding:35px 25px;
+ background:linear-gradient(135deg,#ffffff12,#ffffff05);
+ border:1px solid #ffffff20;
+ border-radius:27px;
+ backdrop-filter:blur(20px);
+ box-shadow:0 25px 70px #0005;
+}
+.orb{
+ width:120px;height:120px;border-radius:50%;
+ margin:0 auto 30px;
+ background:radial-gradient(circle at 30% 25%,#fff,#ffb2db 15%,#a46edb 65%,#3e205c);
+ box-shadow:inset -15px -15px 30px #0005,
+ 0 0 40px #ff8cbd88;
+ animation:orb 4s ease-in-out infinite;
+}
+@keyframes orb{
+ 50%{transform:translateY(-12px) rotateY(180deg)}
+}
+.letter{
+ display:none;text-align:right;margin-top:25px;
+ border-top:1px solid #ffffff22;padding-top:22px;
+ animation:appear .8s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.letter p{color:#f3dce9;font-size:15px}
+.card3d{
+ transform:perspective(800px) rotateX(3deg);
+ transition:.4s;
+}
+.card3d:hover{transform:perspective(800px) rotateX(0) rotateY(3deg)}
+.choices{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin:25px 0;
+}
+.tile{
+ aspect-ratio:1;border:1px solid #e7a8d566;
+ background:linear-gradient(145deg,#a66cae,#44264f);
+ border-radius:15px;color:white;
+ font-size:25px;cursor:pointer;
+ transition:.3s;
+ box-shadow:inset 0 0 20px #ffffff13;
+}
+.tile:hover{transform:translateY(-4px)}
+.tile.done{background:linear-gradient(145deg,#ffb1d7,#8c6bd5)}
+#gameMessage{min-height:55px;margin-top:15px}
+.final-heart{font-size:65px;animation:heartbeat 1.5s infinite}
+footer{padding:35px;text-align:center;color:#bda1c7}
+#progress{
+ position:fixed;top:0;right:0;height:3px;
+ background:linear-gradient(90deg,#ff83b8,#a98cff);
+ width:0;z-index:9;
+}
+</style>
+</head>
+<body>
+
+<canvas id="scene"></canvas>
+<div id="progress"></div>
+
+<section class="hero" id="home">
+<div class="hero-inner">
+<div class="eyebrow">A little universe made for you</div>
+<div class="main-heart">💗</div>
+<h1>لولو</h1>
+<p class="sub">
+مش كل يوم بنقابل حد وجوده يستاهل عالم كامل..
+<br>وإنتِ تستاهلي عالم من الحاجات الحلوة.
+</p>
+<button class="btn" onclick="go('welcome')">ادخلي عالمك يا لولو ✨</button>
+</div>
+</section>
+
+<section id="welcome">
+<div class="glass card3d">
+<div class="orb"></div>
+<div class="eyebrow">A message from the heart</div>
+<h2>إلى إيلين.. لولو ♡</h2>
+<p>
+قبل أي حاجة، عايزك تعرفي إن زعلك مش حاجة بسيطة عندي،
+وإن مشاعرك تستاهل تتسمع وتتقدّر.
+<br>
+المكان ده كله معمول عشانك،
+وكل تفصيلة فيه بتقولك إنك تستاهلي الحلو.
+</p>
+<button class="btn" onclick="go('envelope')">كمّلي المفاجأة 💌</button>
+</div>
+</section>
+
+<section id="envelope">
+<div class="glass card3d">
+<div style="font-size:85px;filter:drop-shadow(0 0 20px #ff8cbd)">💌</div>
+<h2>فيه جواب مستنيكي</h2>
+<p>رسالة صغيرة، بس وراها كلام كتير.</p>
+<button class="btn" onclick="openLetter()">افتحي الظرف ♡</button>
+
+<div class="letter" id="letter">
+<p>
+يا لولو.. ❤️
+<br><br>
+عارف إنك زعلانة، ويمكن في حاجات حصلت خلتك تحسي إنك مش واخدة الاهتمام اللي تستحقيه، وده آخر إحساس أتمنى يكون وصلك مني.
+<br><br>
+أنا مش عايز أقلل من زعلك، ولا أقولك متزعليش وخلاص، لأن من حقك تحسي وتعبري عن اللي جواكي، ومن حقك تلاقي حد يسمعك ويفهمك.
+<br><br>
+يمكن مش كل مرة بعرف أعبّر بالطريقة الصح، ويمكن ساعات بتلخبط في تصرفاتي، لكن ده مش عذر إني أسيب حاجة مضايقاكي من غير ما أحاول أصلحها.
+<br><br>
+يا إيلين، إنتِ تستاهلي اهتمام مش مجرد كلام، وتستاهلي أفعال تثبتلك إن مشاعرك مهمة.
+<br><br>
+نفسي الأيام اللي جاية تكون أخف على قلبك، ونفسي تفضلي دايماً فاكرة إنك إنسانة جميلة وغالية وتستاهلي كل حاجة حلوة.
+<br><br>
+مش مطلوب منك تنسي زعلك في لحظة، بس أتمنى تدي لنفسك فرصة تفرحي، وتعرفي إن الرسالة دي معمولة بكل اهتمام عشانك.
+<br><br>
+خلي بالك من قلبك يا لولو.. ♡
+<br><br>
+إنتِ تستاهلي الحلو كله.
+</p>
+</div>
+</div>
+</section>
+
+<section id="game">
+<div class="glass">
+<div class="eyebrow">A little challenge for Lolo</div>
+<h2>اجمعي القلوب 💗</h2>
+<p>قدامك 3 قلوب مخفية. اختاري المربعات الصح عشان تفتحي المفاجأة!</p>
+<div class="choices" id="tiles"></div>
+<p id="gameMessage">اختاري مربع وابدئي رحلتك ✨</p>
+<button class="btn" onclick="resetGame()">ابدئي من جديد</button>
+<div id="win" style="display:none;margin-top:25px">
+<div class="final-heart">💖</div>
+<h2>برافو يا لولو!</h2>
+<p>كسبتي اللعبة.. ودي مفاجأتك:</p>
+<p style="color:#ffb9da;margin-top:12px">
+أجمل مكسب مش إنك تكسبي لعبة، أجمل حاجة إنك تلاقي أيامك مليانة فرحة وراحة وناس بتقدّرك.
+</p>
+</div>
+</div>
+</section>
+
+<section id="magic">
+<div class="glass">
+<div class="final-heart">🌸</div>
+<h2>زرار معمول مخصوص ليكي</h2>
+<p>اضغطي عليه وشوفي عالمك هيتحول لإيه!</p>
+<button class="btn" onclick="celebrate()">اضغطي هنا يا لولو ✨</button>
+<p id="magicText" style="margin-top:20px"></p>
+</div>
+</section>
+
+<section id="final">
+<div class="hero-inner">
+<div class="final-heart">💗</div>
+<div class="eyebrow">One last thing</div>
+<h1 style="font-size:clamp(35px,8vw,65px)">Stay happy, Lolo</h1>
+<p style="max-width:530px">
+يا لولو، أتمنى تلاقي في كل يوم سبب يخليكي تبتسمي،
+وإن كل زعل يعدي وييجي مكانه راحة وفرحة.
+<br><br>
+إنتِ تستاهلي اهتمام حقيقي، وتقدير، وكلام حلو، وأيام أجمل بكتير.
+<br><br>
+الموقع ده صغير، لكن اتعمل عشان يقولك إن زعلك غالي. ♡
+</p>
+<button class="btn" onclick="celebrate()">كل الحب ليكي 💗</button>
+</div>
+</section>
+
+<footer>Created with care ♡ Just for Lolo</footer>
+
+<script>
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function openLetter(){
+ let l=document.getElementById('letter');
+ l.style.display='block';
+ hearts(35);
+}
+
+function hearts(count=20){
+ for(let i=0;i<count;i++){
+ let e=document.createElement('span');
+ e.innerText=['💗','💕','♡','✨','🌸'][Math.floor(Math.random()*5)];
+ e.style.cssText=`
+ position:fixed;z-index:20;pointer-events:none;
+ left:${Math.random()*100}vw;bottom:-40px;
+ font-size:${18+Math.random()*25}px;
+ animation:rise ${3+Math.random()*3}s linear forwards`;
+ document.body.appendChild(e);
+ setTimeout(()=>e.remove(),6500);
+ }
+}
+
+const style=document.createElement('style');
+style.textContent='@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}';
+document.head.appendChild(style);
+
+// Puzzle
+let found=0;
+function resetGame(){
+ found=0;
+ document.getElementById('win').style.display='none';
+ document.getElementById('gameMessage').innerText='اختاري 3 قلوب مخفية ✨';
+ const tiles=document.getElementById('tiles');
+ tiles.innerHTML='';
+ let order=[1,4,7];
+ for(let i=0;i<9;i++){
+ let b=document.createElement('button');
+ b.className='tile';b.innerText='?';
+ b.onclick=()=>{
+ if(b.disabled)return;
+ b.disabled=true;
+ if(order.includes(i)){
+ b.innerText='💗';b.classList.add('done');found++;
+ document.getElementById('gameMessage').innerText='لقيتي قلب! 💕';
+ }else{
+ b.innerText='✦';
+ document.getElementById('gameMessage').innerText='مش هنا.. جربي مربع تاني ✨';
+ }
+ if(found===3){
+ document.getElementById('win').style.display='block';
+ document.getElementById('gameMessage').innerText='كملتي التحدي بنجاح!';
+ hearts(50);
+ }
+ };
+ tiles.appendChild(b);
+ }
+}
+resetGame();
+
+function celebrate(){
+ hearts(65);
+ document.getElementById('magicText').innerText='كل القلوب دي بتقولك: يا لولو، أتمنى قلبك يكون دايماً مبسوط 💗';
+}
+
+// Scroll progress
+window.addEventListener('scroll',()=>{
+ let max=document.documentElement.scrollHeight-innerHeight;
+ document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%';
+});
+</script>
+
+<!-- THREE.JS 3D BACKGROUND -->
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.154.0/build/three.module.js';
+
+const canvas=document.getElementById('scene');
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);
+camera.position.z=18;
+
+const group=new THREE.Group();
+scene.add(group);
+
+const geometry=new THREE.BufferGeometry();
+const count=1500;
+const positions=new Float32Array(count*3);
+const colors=new Float32Array(count*3);
+const palette=[
+ new THREE.Color('#ff85bc'),
+ new THREE.Color('#ba91ff'),
+ new THREE.Color('#f7d2f1')
+];
+
+for(let i=0;i<count;i++){
+ positions[i*3]=(Math.random()-.5)*32;
+ positions[i*3+1]=(Math.random()-.5)*24;
+ positions[i*3+2]=(Math.random()-.5)*15;
+ let c=palette[Math.floor(Math.random()*3)];
+ colors[i*3]=c.r;
+ colors[i*3+1]=c.g;
+ colors[i*3+2]=c.b;
+}
+
+geometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
+geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
+
+const particles=new THREE.Points(geometry,new THREE.PointsMaterial({
+ size:.075,vertexColors:true,transparent:true,opacity:.85
+}));
+group.add(particles);
+
+// Floating 3D glass spheres
+const spheres=[];
+for(let i=0;i<16;i++){
+ const mesh=new THREE.Mesh(
+ new THREE.SphereGeometry(.15+Math.random()*.25,24,24),
+ new THREE.MeshPhysicalMaterial({
+ color:palette[i%3],transparent:true,opacity:.5,
+ roughness:.12,metalness:.1,transmission:.5
+ })
+ );
+ mesh.position.set((Math.random()-.5)*22,(Math.random()-.5)*15,-3-Math.random()*9);
+ group.add(mesh);
+ spheres.push(mesh);
+}
+
+// 3D heart
+const shape=new THREE.Shape();
+shape.moveTo(0,.4);
+shape.bezierCurveTo(-1.4,1.5,-2.3,.1,0,-1.4);
+shape.bezierCurveTo(2.3,.1,1.4,1.5,0,.4);
+
+const heartGeometry=new THREE.ExtrudeGeometry(shape,{
+ depth:.3,bevelEnabled:true,bevelSegments:5,
+ steps:1,bevelSize:.12,bevelThickness:.12
+});
+
+const heart=new THREE.Mesh(heartGeometry,
+ new THREE.MeshPhysicalMaterial({
+ color:'#ff78b8',metalness:.3,roughness:.18,
+ clearcoat:1,clearcoatRoughness:.1
+ })
+);
+heart.scale.set(.65,.65,.65);
+heart.position.set(0,0,-5);
+group.add(heart);
+
+let mouseX=0,mouseY=0;
+
+window.addEventListener('pointermove',e=>{
+ mouseX=(e.clientX/innerWidth-.5);
+ mouseY=(e.clientY/innerHeight-.5);
+});
+
+function animate(t){
+ requestAnimationFrame(animate);
+ let time=t*.001;
+
+ particles.rotation.y=time*.025+mouseX*.15;
+ particles.rotation.x=mouseY*.12;
+
+ heart.rotation.y=Math.sin(time*.7)*.3;
+ heart.rotation.z=Math.sin(time*.5)*.12;
+ heart.position.y=Math.sin(time)*.35;
+
+ spheres.forEach((s,i)=>{
+ s.position.y+=Math.sin(time+i)*.0015;
+ s.rotation.x+=.003;
+ s.rotation.y+=.002;
+ });
+
+ renderer.render(scene,camera);
+}
+
+animate(0);
+
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+
+</body>
+</html>
